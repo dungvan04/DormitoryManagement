@@ -22,7 +22,19 @@ namespace DormitoryManagement
         public RoomManagementWindow()
         {
             InitializeComponent();
-        }
+            List<Room>rooms = new List<Room>();
+            Room room1 = new Room("A101",4,2);
+            Room room2 = new Room("A102", 4, 4);
+            Room room3 = new Room("B201", 6, 3);
+            rooms.Add(room1);
+            rooms.Add(room2);
+            rooms.Add(room3);
+            RoomsDataGrid.ItemsSource = rooms;
 
+        }
+        public void AddRoom_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Addroom Succesful");
+        }
     }
 }

@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Room Management" Height="600" Width="900">
     <Grid Background="#F1F5FA" >
-        <StackPanel Margin="24,24,0,0">
+        <StackPanel Margin="24,24,24,0">
             <TextBlock
                 Text="Room Management"
                 FontSize="28"
@@ -87,13 +87,105 @@
                             Margin="0,8,0,0"
                             />
                     </StackPanel>
-                    
-                    
+
+
                 </Border>
 
 
 
             </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0"
+                        Padding="16"
+                        >
+                    <TextBlock
+                        Text="Room List"
+                        FontSize="22"
+                        FontWeight="Bold"
+                    />
+                </Border>
+                <Border Grid.Column="1">
+                    <Button
+                      Content="Add Room" 
+                        Margin="6,10,10,2"
+                        Height="45"
+                        Width="140"
+                        Click="AddRoom_Click"
+                        
+                        />
+                </Border>
+                <Border Grid.Column="2">
+                    <Button
+                      Content="Update Room" 
+                        Margin="6,10,6,2"
+                        Height="45"
+                        Width="140"
+                        
+        
+        />
+                </Border>
+                <Border Grid.Column="3">
+                    <Button
+              Content="Delete Room" 
+                Margin="6,10,6,2"
+                Height="45"
+                Width="140"
+                
+
+/>
+                </Border>
+                <Border Grid.Column="4">
+                    <Button
+              Content="Search Room" 
+                Margin="6,10,6,2"
+                Height="45"
+                Width="140"
+                
+
+/>
+                </Border>
+
+            </Grid>
+            <DataGrid AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      Height="250"
+                      x:Name="RoomsDataGrid"
+                      >
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Room Number"
+                                        Binding="{Binding RoomNumber}"
+                                        Width="*"
+                                        />
+                    <DataGridTextColumn
+                        Header="Capacity"
+                        Binding="{Binding Capacity}"
+                        Width="*"
+                        />
+                    <DataGridTextColumn
+                        Header="Occupants"
+                        Binding="{Binding CurrentOccupants}"
+                        Width="*"
+                        />
+                    <DataGridTextColumn
+                        Header="Status"
+                        Binding="{Binding Status}"
+                        Width="*"
+                        />
+
+                </DataGrid.Columns>
+
+
+            </DataGrid>
+
 
         </StackPanel>
 
