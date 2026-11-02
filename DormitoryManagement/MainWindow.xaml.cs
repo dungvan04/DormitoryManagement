@@ -19,6 +19,11 @@ namespace DormitoryManagement
         public MainWindow()
         {
             InitializeComponent();
+
+        }
+        private void ManageRooms_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Welcome to Room Management!");
         }
     }
 }
