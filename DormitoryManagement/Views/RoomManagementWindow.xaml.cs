@@ -28,6 +28,9 @@ namespace DormitoryManagement
             var rooms = await service.GetAllRoomsAsync();
 
             RoomsDataGrid.ItemsSource = rooms;
+            TotalRoomsText.Text = rooms.Count.ToString();
+            AvailableRoomsText.Text = rooms.Count(r => r.Status=="Available" ).ToString();
+            FullRoomsText.Text = rooms.Count(r =>r.Status=="Full").ToString();
         }
         public RoomManagementWindow()
         {

@@ -59,7 +59,8 @@
                             
                             />
                         <TextBlock
-                            Text="20"
+                            x:Name="TotalRoomsText"
+                            Text=""
                             FontSize="28"
                             FontWeight="Bold"
                             Margin="0,8,0,0"
@@ -79,7 +80,8 @@
                             FontSize="14"
                         />
                         <TextBlock
-                            Text="8"
+                            x:Name="AvailableRoomsText"
+                            Text=""
                             FontSize="28"
                             FontWeight="Bold"
                             Margin="0,8,0,0"
@@ -97,7 +99,8 @@
                             FontSize="14"
                             />
                         <TextBlock
-                            Text="12"
+                            x:Name="FullRoomsText"
+                            Text=""
                             FontSize="28"
                             FontWeight="Bold"
                             Margin="0,8,0,0"
@@ -121,6 +124,7 @@
                         <DataGridTextColumn
                                 Header="RoomId"
                                 Width="*"
+                                Binding="{Binding RoomId}"
                             />
                         <DataGridTextColumn Header="Room Number"
                                         Binding="{Binding RoomNumber}"
