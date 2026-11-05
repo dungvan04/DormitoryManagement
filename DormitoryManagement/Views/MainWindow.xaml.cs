@@ -23,7 +23,9 @@ namespace DormitoryManagement
         }
         private void ManageRooms_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Welcome to Room Management!");
+            RoomManagementWindow roomWindow = new RoomManagementWindow();
+
+            roomWindow.Show();
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DormitoryManagement.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using DormitoryManagement.Services;
 
 namespace DormitoryManagement
 {
@@ -19,17 +21,21 @@ namespace DormitoryManagement
     /// </summary>
     public partial class RoomManagementWindow : Window
     {
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            var service = new RoomService();
+
+            var rooms = await service.GetAllRoomsAsync();
+
+            RoomsDataGrid.ItemsSource = rooms;
+        }
         public RoomManagementWindow()
         {
             InitializeComponent();
-            List<Room>rooms = new List<Room>();
-            Room room1 = new Room("A101",4,2);
-            Room room2 = new Room("A102", 4, 4);
-            Room room3 = new Room("B201", 6, 3);
-            rooms.Add(room1);
-            rooms.Add(room2);
-            rooms.Add(room3);
-            RoomsDataGrid.ItemsSource = rooms;
+            
+           
+          
+          
 
         }
         public void AddRoom_Click(object sender, RoutedEventArgs e)
