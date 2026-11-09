@@ -6,6 +6,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DormitoryManagement.Model;
+
+
 
 namespace DormitoryManagement.Services
 {
@@ -19,6 +22,18 @@ namespace DormitoryManagement.Services
                 .AsNoTracking()
                 .OrderBy(room => room.RoomId)
                 .ToListAsync();
+        }
+        public async Task AddRoomAsync(string roomNumber, int capacity)
+        {
+            using var context = new DormitoryDbContext();
+            var newRoom = new Room
+            {
+                RoomNumber = roomNumber,
+                Capacity = capacity
+            };
+            context.Rooms.Add(newRoom);
+
+            await context.SaveChangesAsync();
         }
     }
 }

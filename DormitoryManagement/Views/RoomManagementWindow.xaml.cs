@@ -24,6 +24,10 @@ namespace DormitoryManagement
     {
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            await LoadRoomAsync();
+        }
+        private async Task LoadRoomAsync()
+        {
             var service = new RoomService();
 
             _allRooms = await service.GetAllRoomsAsync();
@@ -88,6 +92,60 @@ namespace DormitoryManagement
             SearchFieldComboBox.SelectedIndex = 0;
 
             RoomsDataGrid.ItemsSource = _allRooms;
+        }
+        private void RoomsDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (RoomsDataGrid.SelectedItem is RoomOccupancyDto room)
+            {
+                // Bài tập: Điền các Property của room
+                // vào những TextBox tương ứng.
+                RoomIDTextBox.Text= room.RoomId.ToString();
+                RoomNumberTextBox.Text = room.RoomNumber;
+                CapacityTextBox.Text=room.Capacity.ToString();
+                CurrentOccupantsTextBox.Text = room.CurrentOccupants.ToString();
+                StatusTextBox.Text = room.Status.ToString();
+            }
+        }
+        private void ClearRoomForm()
+        {
+            RoomsDataGrid.UnselectAll();
+            RoomIDTextBox.Clear();
+            RoomNumberTextBox.Clear();
+            CapacityTextBox.Clear();
+            CurrentOccupantsTextBox.Text = "0";
+            StatusTextBox.Text = "Available";
+        }
+        private void Clear_Click(object sender, RoutedEventArgs e)
+        {
+            ClearRoomForm();
+        }
+        public async void Insert_Click(object sender, RoutedEventArgs e)
+        {
+            string roomNumber = RoomNumberTextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(roomNumber))
+            {
+                MessageBox.Show("Room number cannot be empty.");
+                return;
+            }
+            if (!int.TryParse(CapacityTextBox.Text, out int capacity)
+    || capacity <= 0)
+            {
+                MessageBox.Show("Capacity must be a positive integer.");
+                return;
+            }
+            var service = new RoomService();
+            try
+            {
+                await service.AddRoomAsync(roomNumber, capacity);
+                await LoadRoomAsync();
+
+                MessageBox.Show("Room added successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error adding room: {ex.Message}");
+            }
+
         }
     }
 }
