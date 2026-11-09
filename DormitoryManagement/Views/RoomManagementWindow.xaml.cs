@@ -1,5 +1,8 @@
-﻿using DormitoryManagement.Model;
+﻿using DormitoryManagement.Data;
 using DormitoryManagement.DTOs;
+using DormitoryManagement.Model;
+using DormitoryManagement.Services;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +16,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using DormitoryManagement.Services;
 
 namespace DormitoryManagement
 {
@@ -119,7 +121,7 @@ namespace DormitoryManagement
         {
             ClearRoomForm();
         }
-        public async void Insert_Click(object sender, RoutedEventArgs e)
+        private async void Insert_Click(object sender, RoutedEventArgs e)
         {
             string roomNumber = RoomNumberTextBox.Text.Trim();
             if (string.IsNullOrWhiteSpace(roomNumber))
@@ -147,5 +149,38 @@ namespace DormitoryManagement
             }
 
         }
+        private async void Update_Click(object sender, RoutedEventArgs e)
+        {
+            string roomNumber = RoomNumberTextBox.Text.Trim();
+            if (!int.TryParse(RoomIDTextBox.Text, out int roomId))
+            {
+                MessageBox.Show("Please select a room to update.");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(roomNumber))
+            {
+                MessageBox.Show("Room number cannot be empty.");
+                return;
+            }
+            if (!int.TryParse(CapacityTextBox.Text, out int capacity)
+    || capacity <= 0)
+            {
+                MessageBox.Show("Capacity must be a positive integer.");
+                return;
+            }
+            var service = new RoomService();
+            try
+            {
+                await service.UpdateRoomAsync(roomId,roomNumber,capacity);
+                await LoadRoomAsync();
+
+                MessageBox.Show("Room update successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error update room: {ex.Message}");
+            }
+        }
+      
     }
 }

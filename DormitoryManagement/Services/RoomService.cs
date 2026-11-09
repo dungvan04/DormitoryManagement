@@ -26,6 +26,12 @@ namespace DormitoryManagement.Services
         public async Task AddRoomAsync(string roomNumber, int capacity)
         {
             using var context = new DormitoryDbContext();
+            bool exists = await context.Rooms.AnyAsync(
+    room => room.RoomNumber == roomNumber);
+            if (exists)
+            {
+                throw new InvalidOperationException("Room number already exists.");
+            }
             var newRoom = new Room
             {
                 RoomNumber = roomNumber,
@@ -34,6 +40,42 @@ namespace DormitoryManagement.Services
             context.Rooms.Add(newRoom);
 
             await context.SaveChangesAsync();
+        }
+        public async Task UpdateRoomAsync(int roomId, string roomNumber, int capacity)
+        {
+            using var context = new DormitoryDbContext();
+            bool exists = await context.Rooms.AnyAsync(
+    room => room.RoomNumber == roomNumber && room.RoomId != roomId);
+            if (exists)
+            {
+                throw new InvalidOperationException("Room Number already exits");
+            }
+            var room = await context.Rooms
+    .FirstOrDefaultAsync(r => r.RoomId == roomId);
+            if (room == null)
+            {
+                throw new InvalidOperationException("Room not found.");
+            }
+            
+            var occupancy = await context.RoomOccupancies
+    .AsNoTracking()
+    .FirstOrDefaultAsync(r => r.RoomId == roomId);
+            if (occupancy != null && capacity < occupancy.CurrentOccupants)
+            {
+                throw new InvalidOperationException(
+                    "Capacity cannot be less than current occupants."
+                );
+            }
+            if (capacity <= 0)
+            {
+                throw new InvalidOperationException(
+                    "Capacity must be greater than zero."
+                );
+            }
+            room.RoomNumber = roomNumber;
+            room.Capacity = capacity;
+            await context.SaveChangesAsync();
+
         }
     }
 }

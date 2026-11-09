@@ -19,8 +19,15 @@ namespace DormitoryManagement.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-           
 
+            // Cấu hình bảng Rooms để tương thích với SQL Server Trigger
+            modelBuilder.Entity<Room>()
+                .ToTable("Rooms", "dbo", table =>
+                {
+                    table.UseSqlOutputClause(false);
+                });
+
+            // Giữ nguyên cấu hình SQL View
             modelBuilder.Entity<RoomOccupancyDto>(entity =>
             {
                 entity.HasNoKey();
