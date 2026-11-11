@@ -1,4 +1,6 @@
-﻿using System;
+﻿using DormitoryManagement.DTOs;
+using DormitoryManagement.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +13,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using DormitoryManagement.Services;
 namespace DormitoryManagement.Views
 {
     /// <summary>
@@ -20,17 +21,18 @@ namespace DormitoryManagement.Views
     public partial class StudentManagementWindow : Window
     {
         private readonly StudentService _studentService = new StudentService();
-        
+        private List<StudentRoomDto> _allStudents = new();
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
+
             // TODO 1: Gọi GetStudentsWithRoomsAsync()
-            var students = await _studentService.GetStudentsWithRoomsAsync();
+            _allStudents = await _studentService.GetStudentsWithRoomsAsync();
             // để lấy danh sách sinh viên từ SQL Server.
-            StudentsDataGrid.ItemsSource = students;
+
             // TODO 2: Gán danh sách đó
-            StudentsDataGrid.ItemsSource = students;
-            int totalStudents = students.Count;
-            int assignedStudents = students.Count(s => s.RoomId != null);
+            StudentsDataGrid.ItemsSource = _allStudents;
+            int totalStudents = _allStudents.Count;
+            int assignedStudents = _allStudents.Count(s => s.RoomId != null);
             TotalStudentsText.Text = totalStudents.ToString();
             AssignedStudentsText.Text = assignedStudents.ToString();
         }
@@ -40,13 +42,64 @@ namespace DormitoryManagement.Views
         }
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            // Chúng ta sẽ viết chức năng tìm kiếm sau.
-        }
+            string keyword = SearchKeywordTextBox.Text.Trim();
+            int selectedIndex = SearchFieldComboBox.SelectedIndex;
+            List<StudentRoomDto> result = new();
 
-        // Xử lý khi người dùng nhấn nút Reset.
+            if (selectedIndex == 0)
+            {
+                 result = _allStudents
+    .Where(s => s.StudentCode.Contains(
+        keyword,
+        StringComparison.OrdinalIgnoreCase))
+    .ToList();
+                
+            }
+            else if (selectedIndex == 1)
+            {
+                 result = _allStudents
+                        .Where(s => s.FullName.Contains(
+                            keyword,
+                            StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+            }
+
+            // Trường hợp 2: Tìm kiếm theo lớp học.
+            else if (selectedIndex == 2)
+            {
+                 result = _allStudents
+                        .Where(s => s.ClassName != null &&
+                            s.ClassName.Contains(
+                                keyword,
+                                StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+            }
+
+            // Trường hợp 3: Tìm kiếm theo phòng hiện tại.
+            else if (selectedIndex == 3)
+            {
+                 result = _allStudents
+                       .Where(s => s.CurrentRoom != null &&
+                           s.CurrentRoom.Contains(
+                               keyword,
+                               StringComparison.OrdinalIgnoreCase))
+                       .ToList();
+            }
+
+            // Hiển thị danh sách đã lọc lên DataGrid.
+            StudentsDataGrid.ItemsSource = result;
+        }
+    
+
+        //  Reset.
         private void Reset_Click(object sender, RoutedEventArgs e)
         {
-            // Chúng ta sẽ viết chức năng đặt lại bộ lọc sau.
+            
+            SearchKeywordTextBox.Clear();
+
+            SearchFieldComboBox.SelectedIndex = 0;
+
+            StudentsDataGrid.ItemsSource = _allStudents;
         }
     }
 }
