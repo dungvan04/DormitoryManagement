@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace DormitoryManagement.Model
+namespace DormitoryManagement.Models
 {
     public class Room
     {

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DormitoryManagement.Model;
+using DormitoryManagement.Models;
 
 
 
@@ -23,6 +23,7 @@ namespace DormitoryManagement.Services
                 .OrderBy(room => room.RoomId)
                 .ToListAsync();
         }
+        //AddRoom
         public async Task AddRoomAsync(string roomNumber, int capacity)
         {
             using var context = new DormitoryDbContext();
@@ -41,6 +42,7 @@ namespace DormitoryManagement.Services
 
             await context.SaveChangesAsync();
         }
+        //Update
         public async Task UpdateRoomAsync(int roomId, string roomNumber, int capacity)
         {
             using var context = new DormitoryDbContext();
@@ -77,5 +79,38 @@ namespace DormitoryManagement.Services
             await context.SaveChangesAsync();
 
         }
+        //DeleteRoom
+        public async Task DeleteRoomAsync(int roomId)
+        {
+            using var context = new DormitoryDbContext();
+
+            // Bước 1: Tìm phòng bằng RoomId
+            var room = await context.Rooms
+   .FirstOrDefaultAsync(r => r.RoomId == roomId);
+
+
+            // Bước 2: Kiểm tra phòng có tồn tại
+            if (room==null) {
+
+                throw new InvalidOperationException("Room not found");
+            }
+
+
+            // Kiểm tra RoomAssignments bằng AnyAsync()
+            bool hasAssignments = await context.RoomAssignments.AnyAsync(a=>a.RoomId==roomId);
+            if (hasAssignments)
+            {
+                throw new InvalidOperationException("Cannot delete a room with assignment history.");
+            }
+
+            //  Nếu có phân phòng, throw InvalidOperationException
+
+            // Bước 5: Nếu không có, Remove(room)
+            context.Rooms.Remove(room);
+
+            await context.SaveChangesAsync();
+            // Bước 6: SaveChangesAsync()
+        }
     }
 }
+

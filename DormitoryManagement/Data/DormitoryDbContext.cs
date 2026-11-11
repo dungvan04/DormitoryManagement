@@ -1,13 +1,11 @@
 ﻿using DormitoryManagement.DTOs;
-using DormitoryManagement.Model;
+using DormitoryManagement.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
-using System.Reflection.Emit;
-using System.Text;
+
 using System.Threading.Tasks;
 using System.Windows;
 namespace DormitoryManagement.Data
@@ -16,6 +14,7 @@ namespace DormitoryManagement.Data
     {
         public DbSet<Room> Rooms { get; set; }
         public DbSet<RoomOccupancyDto> RoomOccupancies { get; set; }
+        public DbSet<RoomAssignment> RoomAssignments { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -32,6 +31,12 @@ namespace DormitoryManagement.Data
             {
                 entity.HasNoKey();
                 entity.ToView("vw_RoomOccupancy", "dbo");
+            });
+            modelBuilder.Entity<RoomAssignment>(entity =>
+            {
+                entity.ToTable("RoomAssignments", "dbo");
+
+                entity.HasKey(a => a.AssignmentId);
             });
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

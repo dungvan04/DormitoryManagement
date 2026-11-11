@@ -1,6 +1,6 @@
 ﻿using DormitoryManagement.Data;
 using DormitoryManagement.DTOs;
-using DormitoryManagement.Model;
+using DormitoryManagement.Models;
 using DormitoryManagement.Services;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -99,7 +99,7 @@ namespace DormitoryManagement
         {
             if (RoomsDataGrid.SelectedItem is RoomOccupancyDto room)
             {
-                // Bài tập: Điền các Property của room
+                // Điền các Property của room
                 // vào những TextBox tương ứng.
                 RoomIDTextBox.Text= room.RoomId.ToString();
                 RoomNumberTextBox.Text = room.RoomNumber;
@@ -181,6 +181,45 @@ namespace DormitoryManagement
                 MessageBox.Show($"Error update room: {ex.Message}");
             }
         }
-      
+        public async void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            //  Kiểm tra đã chọn phòng chưa
+
+            if (RoomsDataGrid.SelectedItem is not RoomOccupancyDto selectedRoom)
+            {
+                MessageBox.Show("Please select a room to delete.");
+                return;
+            }
+            // Hiển thị hộp thoại xác nhận Yes/No
+            MessageBoxResult result = MessageBox.Show(
+            $"Are you sure you want to delete room {selectedRoom.RoomNumber}?",
+            "Confirm Delete",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning
+);
+            //  No
+            if (result != MessageBoxResult.Yes)
+            {
+                return;
+            }
+            //  Gọi RoomService.DeleteRoomAsync()
+            var service = new RoomService();
+
+            try
+            {
+                await service.DeleteRoomAsync(selectedRoom.RoomId);
+
+                MessageBox.Show("Room deleted successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error deleting room: {ex.Message}");
+            }
+            //  Refresh DataGrid và Clear Form
+            await LoadRoomAsync();
+
+            ClearRoomForm();
+        }
+
     }
 }
