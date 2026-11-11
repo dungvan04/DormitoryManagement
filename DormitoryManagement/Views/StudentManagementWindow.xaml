@@ -1,0 +1,196 @@
+﻿<Window x:Class="DormitoryManagement.Views.StudentManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DormitoryManagement.Views"
+        mc:Ignorable="d"
+        Title="StudentManagementWindow" Height="750"
+Width="1300"
+MinWidth="1000"
+MinHeight="600"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0">
+            <StackPanel>
+                <TextBlock
+                    Text="Student Management"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    />
+                <Grid Margin=" 12,32,12,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0"
+                            Background="#FFFFFF"
+                            BorderBrush="#D1D5DB"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16" 
+                       
+                            Margin="0,0,12,0"
+                     
+                        >
+                        <StackPanel>
+                            <TextBlock
+                                Text="Total Students"
+                                FontSize="14"
+                                />
+                            <TextBlock
+                                x:Name="TotalStudentsText"
+                                Text=""
+                                FontSize="28"
+                                FontWeight="Bold"
+                                Margin="0,8,0,0"
+                                />
+
+                        </StackPanel>
+                        
+                        
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        Background="#FFFFFF"
+                        BorderBrush="#D1D5DB"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="16"
+                        Margin="0,0,12,0"
+                        >
+                        <StackPanel>
+                            <TextBlock
+                                Text="Assigned Student"
+                                FontSize="14"
+                                />
+                            <TextBlock
+                                 x:Name="AssignedStudentsText"
+                                 Text=""
+                                 FontSize="28"
+                                 FontWeight="Bold"
+                                 Margin="0,8,0,0"
+                                />
+                        </StackPanel>
+                        
+                    </Border>
+                </Grid>
+                <Grid>
+                    <TextBlock
+                        FontSize="23"
+                        Text="Search Students"
+                        FontWeight="Bold"
+                        />
+
+                </Grid>
+                <Grid
+                    Margin="0,0,10,0"
+                    >
+                    <ComboBox x:Name="SearchFieldComboBox"
+                                      SelectedIndex="0"
+                                      Height="32">      
+                        <ComboBoxItem Content="Student Code"/>
+                        <ComboBoxItem Content="Full Name"/>
+                        <ComboBoxItem Content="Class"/>
+                        <ComboBoxItem Content="Current Room"/>
+                    </ComboBox>
+                 
+                </Grid>
+                <Grid
+                    Margin="0,0,10,0"
+                    >
+                    <TextBox
+                        x:Name="SearchKeywordTextBox"
+                         Height="32"
+                        />
+                </Grid>
+                <Grid
+                    Margin="0,8,0,0"
+                    >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+
+                    </Grid.ColumnDefinitions>
+                    <Button
+             Grid.Column="0"
+             Content="Search"
+             Height="36"
+             Margin="250,0,8,0"
+             Click="Search_Click"
+             />
+                    <Button
+             Grid.Column="1"
+             Content="Reset"
+             Height="36"
+             Margin="10,0,50,0"
+             Click="Reset_Click"
+             
+             />     
+                </Grid>
+                <Grid>
+                    <TextBlock
+                        Text="Students List"
+                        />
+                </Grid>
+                <DataGrid AutoGenerateColumns="False"
+                   IsReadOnly="True"
+                   CanUserAddRows="False"
+                   Height="250"
+                   x:Name="StudentsDataGrid"
+                   
+       >
+                    <DataGrid.Columns>
+                        
+                        <DataGridTextColumn Header="Student Code"
+                         Binding="{Binding StudentCode}"
+                         Width="*"
+                         />
+                        <DataGridTextColumn
+                         Header="Full Name"
+                         Binding="{Binding FullName}"
+                         Width="*"
+                            />
+                        <DataGridTextColumn
+                         Header="Class"
+                         Binding="{Binding ClassName}"
+                         Width="*"
+                            />
+                        <DataGridTextColumn
+                         Header="CurrentRoom"
+                         Binding="{Binding CurrentRoom}"
+                         Width="*"
+                            />
+                        <DataGridTextColumn
+                         Header="Residence Status"
+                         Binding="{Binding ResidenceStatus}"
+                         Width="*"
+                            />
+
+
+                    </DataGrid.Columns>
+
+
+                </DataGrid>
+            </StackPanel>
+        </Border>
+        <Border
+            Grid.Column="1"
+            >
+            <StackPanel>
+                <TextBlock
+                    Text="Students Details"
+                    FontSize="20"
+                    FontWeight="Bold"
+                   
+                    />
+            </StackPanel>
+            
+        </Border>
+    </Grid>
+</Window>

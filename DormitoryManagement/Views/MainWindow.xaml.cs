@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using System.Windows;
+using DormitoryManagement.Views;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -26,6 +27,12 @@ namespace DormitoryManagement
             RoomManagementWindow roomWindow = new RoomManagementWindow();
 
             roomWindow.Show();
+        }
+        private void StudentManagement_Click(object sender, RoutedEventArgs e)
+        {
+            StudentManagementWindow studentwindow = new StudentManagementWindow();
+            studentwindow.Show();
+
         }
     }
 }

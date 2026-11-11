@@ -15,6 +15,7 @@ namespace DormitoryManagement.Data
         public DbSet<Room> Rooms { get; set; }
         public DbSet<RoomOccupancyDto> RoomOccupancies { get; set; }
         public DbSet<RoomAssignment> RoomAssignments { get; set; }
+        public DbSet<Student> Students { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -37,6 +38,11 @@ namespace DormitoryManagement.Data
                 entity.ToTable("RoomAssignments", "dbo");
 
                 entity.HasKey(a => a.AssignmentId);
+            });
+            modelBuilder.Entity<Student>(entity =>
+            {
+                entity.ToTable("Students", "dbo");
+                entity.HasKey(s => s.StudentId);
             });
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

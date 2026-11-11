@@ -214,6 +214,7 @@ namespace DormitoryManagement
             catch (Exception ex)
             {
                 MessageBox.Show($"Error deleting room: {ex.Message}");
+                return;
             }
             //  Refresh DataGrid và Clear Form
             await LoadRoomAsync();
