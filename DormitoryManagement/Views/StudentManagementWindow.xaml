@@ -357,7 +357,9 @@ MinHeight="600"
                             <Button x:Name="DeleteStudentButton"
                         Content="Delete"
                         Height="36"
-                        Margin="0,0,6,0"/>
+                        Margin="0,0,6,0"
+                         Click="DeleteStudent_Click"            
+                                    />
 
                             <Button x:Name="ClearStudentButton"
                         Content="Clear"

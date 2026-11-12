@@ -419,5 +419,88 @@ namespace DormitoryManagement.Views
                     MessageBoxImage.Error);
             }
         }
+
+        private async void DeleteStudent_Click(object sender, RoutedEventArgs e)
+        {
+            
+            if (StudentsDataGrid.SelectedItem is not StudentRoomDto selectedStudent)
+            {
+                MessageBox.Show(
+                    "Please select a student to delete.",
+                    "Warning",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+          
+            MessageBoxResult confirmation = MessageBox.Show(
+                $"Are you sure you want to delete student " +
+                $"{selectedStudent.StudentCode} - {selectedStudent.FullName}?",
+                "Confirm Delete",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+          
+            if (confirmation != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+               
+                bool success = await _studentService
+                    .DeleteStudentAsync(selectedStudent.StudentId);
+
+                // Xử lý trường hợp không xóa được.
+                // false nghĩa là không tìm thấy sinh viên
+                // hoặc sinh viên đã có lịch sử phân phòng.
+                if (!success)
+                {
+                    MessageBox.Show(
+                        "Cannot delete this student. " +
+                        "The student may not exist or has room assignment history.",
+                        "Delete Failed",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                //  Tải lại toàn bộ danh sách từ SQL Server.
+                _allStudents = await _studentService.GetStudentsWithRoomsAsync();
+
+                // Cập nhật danh sách trên DataGrid.
+                StudentsDataGrid.ItemsSource = _allStudents;
+
+                // Bước 6: Cập nhật hai thẻ thống kê.
+                TotalStudentsText.Text = _allStudents.Count.ToString();
+
+                AssignedStudentsText.Text = _allStudents
+                    .Count(s => s.RoomId != null)
+                    .ToString();
+
+                //  Xóa thông tin trên Student Details
+                // và bỏ lựa chọn hiện tại trong DataGrid.
+                ClearStudent_Click(sender, e);
+
+                //  Thông báo xóa thành công.
+                MessageBox.Show(
+                    "Student deleted successfully!",
+                    "Success",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                
+                MessageBox.Show(
+                    $"Error deleting student: {ex.Message}",
+                    "Database Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
     }
 }

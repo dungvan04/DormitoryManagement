@@ -151,6 +151,41 @@ namespace DormitoryManagement.Services
            
             return true;
         }
+
+        public async Task<bool> DeleteStudentAsync(int studentId)
+        {
+            
+            using var context = new DormitoryDbContext();
+
+        
+            Student? student = await context.Students.FindAsync(studentId);
+
+            
+            if (student == null)
+            {
+                return false;
+            }
+
+            
+            bool hasAssignments = await context.RoomAssignments
+                .AnyAsync(a => a.StudentId == studentId);
+
+            
+            if (hasAssignments)
+            {
+                return false;
+            }
+
+           
+            context.Students.Remove(student);
+
+           
+            await context.SaveChangesAsync();
+
+           
+            return true;
+        }
+
     }
 }
 
