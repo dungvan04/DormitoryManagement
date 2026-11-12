@@ -190,7 +190,7 @@ namespace DormitoryManagement
                 MessageBox.Show("Please select a room to delete.");
                 return;
             }
-            // Hiển thị hộp thoại xác nhận Yes/No
+            // Hiển thị hộp thoại xác nhận Yes/No   
             MessageBoxResult result = MessageBox.Show(
             $"Are you sure you want to delete room {selectedRoom.RoomNumber}?",
             "Confirm Delete",

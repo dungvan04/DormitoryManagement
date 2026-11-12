@@ -35,8 +35,12 @@ namespace DormitoryManagement.Data
             });
             modelBuilder.Entity<RoomAssignment>(entity =>
             {
-                entity.ToTable("RoomAssignments", "dbo");
+                // Ánh xạ Entity RoomAssignment vào bảng dbo.RoomAssignments.
+                // Tắt SQL OUTPUT trực tiếp để tương thích với bảng có Trigger.
+                entity.ToTable("RoomAssignments", "dbo",
+                    t => t.UseSqlOutputClause(false));
 
+                // Khai báo AssignmentId là khóa chính.
                 entity.HasKey(a => a.AssignmentId);
             });
             modelBuilder.Entity<Student>(entity =>

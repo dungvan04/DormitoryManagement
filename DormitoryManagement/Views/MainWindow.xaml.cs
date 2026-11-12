@@ -34,5 +34,11 @@ namespace DormitoryManagement
             studentwindow.Show();
 
         }
+        private void RoomAssignment_Click(object sender, RoutedEventArgs e)
+        {
+            RoomAssignmentWindow roomassignmentwindow = new RoomAssignmentWindow();
+            roomassignmentwindow.Show();
+
+        }
     }
 }

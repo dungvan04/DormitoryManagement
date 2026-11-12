@@ -13,5 +13,6 @@ namespace DormitoryManagement.DTOs
         public int Capacity { get; set; }
         public int CurrentOccupants { get; set; }
         public string Status { get; set; } = string.Empty;
+        public int AvailableBeds => Capacity - CurrentOccupants;
     }
 }

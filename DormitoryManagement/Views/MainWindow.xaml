@@ -31,6 +31,15 @@
                 Click="StudentManagement_Click"
                 
                 />
+            <Button
+    Content="Room Assignment"
+    Width="180"
+    Height="40"
+    Margin="0,10,0,0"
+    Click="RoomAssignment_Click"
+    
+    />
+            
         </StackPanel>
         
     </Grid>

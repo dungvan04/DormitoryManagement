@@ -1,0 +1,205 @@
+﻿<Window x:Class="DormitoryManagement.Views.RoomAssignmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DormitoryManagement.Views"
+        mc:Ignorable="d"
+        Title="RoomAssignmentWindow" Height="450" Width="800"
+        Loaded="Window_Loaded"
+        >
+    <!-- Grid chính chia thành hai cột bằng nhau -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Cột trái: danh sách phân phòng -->
+        <Border Grid.Column="0"
+        Padding="16">
+
+            <!-- Grid chia thành hai hàng -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Hàng đầu chứa tiêu đề -->
+                    <RowDefinition Height="Auto"/>
+
+                    <!-- Hàng dưới chứa DataGrid -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Tiêu đề -->
+                <TextBlock Grid.Row="0"
+                   Text="Room Assignment List"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,0,0,16"/>
+
+                <!-- DataGrid hiển thị các lần phân phòng -->
+                <DataGrid Grid.Row="1"
+                  x:Name="AssignmentsDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionChanged="AssignmentsDataGrid_SelectionChanged"        
+                          >
+
+                    <DataGrid.Columns>
+
+                        <!-- Mã sinh viên -->
+                        <DataGridTextColumn Header="Student Code"
+                        Binding="{Binding StudentCode}"
+                        Width="110"/>
+
+                        <!-- Họ tên sinh viên -->
+                        <DataGridTextColumn Header="Full Name"
+                        Binding="{Binding FullName}"
+                        Width="170"/>
+
+                        <!-- Lớp -->
+                        <DataGridTextColumn Header="Class"
+                        Binding="{Binding ClassName}"
+                        Width="120"/>
+
+                        <!-- Phòng hiện tại -->
+                        <DataGridTextColumn Header="Current Room"
+                        Binding="{Binding CurrentRoom}"
+                        Width="120"/>
+
+                        <!-- Ngày được phân phòng -->
+                        <DataGridTextColumn Header="Assigned Date"
+                        Binding="{Binding AssignedDate}"
+                        Width="130"/>
+
+                        <!-- Trạng thái: Staying hoặc Unassigned -->
+                        <DataGridTextColumn Header="Status"
+                        Binding="{Binding ResidenceStatus}"
+                        Width="120"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+                <DataGrid x:Name="RoomsAvailabilityDataGrid"
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          CanUserAddRows="False"
+          Height="200">
+
+                    <DataGrid.Columns>
+                        <!-- Mã phòng -->
+                        <DataGridTextColumn Header="Room"
+                            Binding="{Binding RoomNumber}"
+                            Width="*"/>
+
+                        <!-- Sức chứa -->
+                        <DataGridTextColumn Header="Capacity"
+                            Binding="{Binding Capacity}"
+                            Width="*"/>
+
+                        <!-- Số người đang ở -->
+                        <DataGridTextColumn Header="Occupied"
+                            Binding="{Binding CurrentOccupants}"
+                            Width="*"/>
+
+                        <!-- Số chỗ còn trống -->
+                        <DataGridTextColumn Header="Available"
+                            Binding="{Binding AvailableBeds}"
+                            Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Cột phải: chi tiết phân phòng -->
+        <Border Grid.Column="1"
+        Padding="16"
+        BorderBrush="#D1D5DB"
+        BorderThickness="1,0,0,0">
+
+            <!-- Cho phép cuộn nếu chiều cao cửa sổ không đủ -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                <!-- Sắp xếp các Control theo chiều dọc -->
+                <StackPanel>
+
+                    <!-- Tiêu đề -->
+                    <TextBlock Text="Assignment Details"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+                    <!-- Chọn sinh viên cần phân phòng -->
+                    <TextBlock Text="Student"
+                       Margin="0,8,0,4"/>
+
+                    <ComboBox x:Name="StudentComboBox"
+                      Height="34"
+                      DisplayMemberPath="FullName"
+                      SelectedValuePath="StudentId"/>
+                    <TextBlock Text="Current Room"
+           Margin="0,16,0,4"/>
+
+                    <TextBox x:Name="CurrentRoomTextBox"
+         Height="34"
+         IsReadOnly="True"
+         Text="Unassigned"/>
+
+                    <!-- Chọn phòng -->
+                    <TextBlock Text="Room"
+                       Margin="0,16,0,4"/>
+
+                    <ComboBox x:Name="RoomComboBox"
+                      Height="34"
+                      DisplayMemberPath="RoomNumber"
+                      SelectedValuePath="RoomId"/>
+
+                    <!-- Ngày bắt đầu phân phòng -->
+                    <TextBlock Text="Assigned Date"
+                       Margin="0,16,0,4"/>
+
+                    <DatePicker x:Name="AssignedDatePicker"
+                        Height="34"/>
+
+                    <!-- Ghi chú -->
+                    <TextBlock Text="Notes"
+                       Margin="0,16,0,4"/>
+
+                    <TextBox x:Name="NotesTextBox"
+                     Height="80"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"/>
+
+                    <!-- Các nút chức năng -->
+                    <UniformGrid Columns="2"
+                         Margin="0,24,0,0">
+
+                        <Button x:Name="AssignRoomButton"
+                        Content="Assign Room"
+                        Height="38"
+                        Margin="0,0,6,8"
+                         Click="AssignRoom_Click"        
+                                />
+
+                        <Button x:Name="TransferRoomButton"
+                        Content="Transfer Room"
+                        Height="38"
+                        Margin="6,0,0,8"/>
+
+                        <Button x:Name="EndAssignmentButton"
+                        Content="End Assignment"
+                        Height="38"
+                        Margin="0,0,6,0"/>
+
+                        <Button x:Name="ClearAssignmentButton"
+                        Content="Clear"
+                        Height="38"
+                        Margin="6,0,0,0"/>
+
+                    </UniformGrid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
