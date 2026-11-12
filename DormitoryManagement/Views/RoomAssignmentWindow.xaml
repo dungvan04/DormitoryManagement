@@ -185,7 +185,9 @@
                         <Button x:Name="TransferRoomButton"
                         Content="Transfer Room"
                         Height="38"
-                        Margin="6,0,0,8"/>
+                        Margin="6,0,0,8"
+                        Click="TransferRoom_Click"        
+                                />
 
                         <Button x:Name="EndAssignmentButton"
                         Content="End Assignment"

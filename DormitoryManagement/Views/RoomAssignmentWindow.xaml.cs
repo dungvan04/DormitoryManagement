@@ -245,5 +245,114 @@ namespace DormitoryManagement.Views
             NotesTextBox.Clear();
         }
 
+        private async void TransferRoom_Click(object sender, RoutedEventArgs e)
+        {
+            // Kiểm tra sinh viên đang có phòng.
+            if (AssignmentsDataGrid.SelectedItem is not StudentRoomDto student
+                || student.RoomId == null)
+            {
+                MessageBox.Show("Please select a student who has a room.");
+                return;
+            }
+
+            // Kiểm tra phòng đích.
+            if (RoomComboBox.SelectedValue is not int newRoomId)
+            {
+                MessageBox.Show("Please select a destination room.");
+                return;
+            }
+
+            if (student.RoomId == newRoomId)
+            {
+                MessageBox.Show("Student is already in the selected room.");
+                return;
+            }
+
+            // Kiểm tra ngày chuyển phòng.
+            if (AssignedDatePicker.SelectedDate is not DateTime selectedDate)
+            {
+                MessageBox.Show("Please select a transfer date.");
+                return;
+            }
+
+            DateOnly transferDate = DateOnly.FromDateTime(selectedDate);
+
+            string? notes = string.IsNullOrWhiteSpace(NotesTextBox.Text)
+                ? null
+                : NotesTextBox.Text.Trim();
+
+            // Xác nhận chuyển phòng.
+            var confirmation = MessageBox.Show(
+                $"Transfer {student.FullName} from " +
+                $"{student.CurrentRoom} to the selected room?",
+                "Confirm Transfer",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (confirmation != MessageBoxResult.Yes)
+                return;
+
+            TransferRoomButton.IsEnabled = false;
+
+            try
+            {
+                // Thực hiện chuyển phòng.
+                string result = await _roomAssignmentService.TransferRoomAsync(
+                    student.StudentId,
+                    newRoomId,
+                    transferDate,
+                    notes);
+
+                if (result != "Success")
+                {
+                    MessageBox.Show(
+                        result,
+                        "Transfer Failed",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Cập nhật danh sách sinh viên.
+                var students = await _studentService.GetStudentsWithRoomsAsync();
+                AssignmentsDataGrid.ItemsSource = students;
+
+                // Cập nhật sức chứa các phòng.
+                var rooms = await _roomService.GetAllRoomsAsync();
+                RoomComboBox.ItemsSource = rooms;
+                RoomsAvailabilityDataGrid.ItemsSource = rooms;
+
+                // Đặt lại giao diện.
+                AssignmentsDataGrid.SelectedItem = null;
+                StudentComboBox.SelectedIndex = -1;
+                RoomComboBox.SelectedIndex = -1;
+                CurrentRoomTextBox.Text = "Unassigned";
+                AssignedDatePicker.SelectedDate = DateTime.Today;
+                NotesTextBox.Clear();
+
+                MessageBox.Show(
+                    "Room transferred successfully!",
+                    "Success",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error transferring room: {ex.Message}",
+                    "Database Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                // Khôi phục trạng thái nút theo sinh viên đang chọn.
+                TransferRoomButton.IsEnabled =
+                    AssignmentsDataGrid.SelectedItem is StudentRoomDto selected
+                    && selected.RoomId != null;
+            }
+        }
+
+
     }
 }
