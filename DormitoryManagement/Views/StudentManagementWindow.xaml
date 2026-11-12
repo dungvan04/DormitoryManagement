@@ -138,59 +138,240 @@ MinHeight="600"
                         Text="Students List"
                         />
                 </Grid>
-                <DataGrid AutoGenerateColumns="False"
-                   IsReadOnly="True"
-                   CanUserAddRows="False"
-                   Height="250"
-                   x:Name="StudentsDataGrid"
-                   
-       >
-                    <DataGrid.Columns>
-                        
-                        <DataGridTextColumn Header="Student Code"
-                         Binding="{Binding StudentCode}"
-                         Width="*"
-                         />
-                        <DataGridTextColumn
-                         Header="Full Name"
-                         Binding="{Binding FullName}"
-                         Width="*"
-                            />
-                        <DataGridTextColumn
-                         Header="Class"
-                         Binding="{Binding ClassName}"
-                         Width="*"
-                            />
-                        <DataGridTextColumn
-                         Header="CurrentRoom"
-                         Binding="{Binding CurrentRoom}"
-                         Width="*"
-                            />
-                        <DataGridTextColumn
-                         Header="Residence Status"
-                         Binding="{Binding ResidenceStatus}"
-                         Width="*"
-                            />
+                <DataGrid x:Name="StudentsDataGrid"
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          CanUserAddRows="False"
+          SelectionMode="Single"
+          Height="300"
+          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+          ScrollViewer.VerticalScrollBarVisibility="Auto"
+           SelectionChanged="StudentsDataGrid_SelectionChanged"               
+                          >
 
+                    <DataGrid.Columns>
+
+                        <!-- 1. ID sinh viên -->
+                        <DataGridTextColumn Header="Student ID"
+                            Binding="{Binding StudentId}"
+                            Width="90"/>
+
+                        <!-- 2. Mã sinh viên -->
+                        <DataGridTextColumn Header="Student Code"
+                            Binding="{Binding StudentCode}"
+                            Width="120"/>
+
+                        <!-- 3. Họ tên -->
+                        <DataGridTextColumn Header="Full Name"
+                            Binding="{Binding FullName}"
+                            Width="180"/>
+
+                        <!-- 4. Giới tính -->
+                        <DataGridTextColumn Header="Gender"
+                            Binding="{Binding Gender}"
+                            Width="90"/>
+
+                        <!-- 5. Ngày sinh -->
+                        <DataGridTextColumn Header="Date of Birth"
+                            Binding="{Binding DateOfBirth}"
+                            Width="120"/>
+
+                        <!-- 6. Số điện thoại -->
+                        <DataGridTextColumn Header="Phone"
+                            Binding="{Binding Phone}"
+                            Width="130"/>
+
+                        <!-- 7. Email -->
+                        <DataGridTextColumn Header="Email"
+                            Binding="{Binding Email}"
+                            Width="200"/>
+
+                        <!-- 8. Lớp học -->
+                        <DataGridTextColumn Header="Class"
+                            Binding="{Binding ClassName}"
+                            Width="120"/>
+
+                        <!-- 9. Ngành học -->
+                        <DataGridTextColumn Header="Major"
+                            Binding="{Binding Major}"
+                            Width="180"/>
+
+                        <!-- 10. Phòng hiện tại -->
+                        <DataGridTextColumn Header="Current Room"
+                            Binding="{Binding CurrentRoom}"
+                            Width="130"/>
+
+                        <!-- 11. Ngày phân phòng -->
+                        <DataGridTextColumn Header="Assigned Date"
+                            Binding="{Binding AssignedDate}"
+                            Width="130"/>
+
+                        <!-- 12. Trạng thái lưu trú -->
+                        <DataGridTextColumn Header="Residence Status"
+                            Binding="{Binding ResidenceStatus}"
+                            Width="150"/>
 
                     </DataGrid.Columns>
-
-
-                </DataGrid>
+                </DataGrid> 
             </StackPanel>
         </Border>
-        <Border
-            Grid.Column="1"
-            >
-            <StackPanel>
-                <TextBlock
-                    Text="Students Details"
-                    FontSize="20"
-                    FontWeight="Bold"
-                   
-                    />
-            </StackPanel>
-            
-        </Border>
+     
+
+            <!-- CỘT PHẢI: STUDENT DETAILS -->
+        <Border Grid.Column="1"
+        Padding="16"
+        Background="#FAFAFA"
+        BorderBrush="#D1D5DB"
+        BorderThickness="1,0,0,0">
+
+                <!-- Cho phép cuộn khi form có nhiều trường -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+                    <!-- Sắp xếp các thành phần theo chiều dọc -->
+                    <StackPanel>
+
+                        <!-- Tiêu đề -->
+                        <TextBlock Text="Student Details"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Margin="0,0,0,16"/>
+
+                        <!-- Student ID: khóa chính, không cho chỉnh sửa -->
+                        <TextBlock Text="Student ID"
+                       Margin="0,8,0,4"/>
+
+                        <TextBox x:Name="StudentIdTextBox"
+                     Height="32"
+                     IsReadOnly="True"/>
+
+                        <!-- Student Code -->
+                        <TextBlock Text="Student Code"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="StudentCodeTextBox"
+                     Height="32"/>
+
+                        <!-- Full Name -->
+                        <TextBlock Text="Full Name"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="FullNameTextBox"
+                     Height="32"/>
+
+                        <!-- Gender -->
+                        <TextBlock Text="Gender"
+                       Margin="0,12,0,4"/>
+
+                        <ComboBox x:Name="GenderComboBox"
+                      Height="32"
+                      SelectedIndex="-1">
+
+                            <ComboBoxItem Content="Nam"/>
+                            <ComboBoxItem Content="Nữ"/>
+
+                        </ComboBox>
+
+                        <!-- Date of Birth -->
+                        <TextBlock Text="Date of Birth"
+                       Margin="0,12,0,4"/>
+
+                        <DatePicker x:Name="DateOfBirthPicker"
+                        Height="32"/>
+
+                        <!-- Phone -->
+                        <TextBlock Text="Phone"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="PhoneTextBox"
+                     Height="32"/>
+
+                        <!-- Email -->
+                        <TextBlock Text="Email"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="EmailTextBox"
+                     Height="32"/>
+
+                        <!-- Class -->
+                        <TextBlock Text="Class"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="ClassNameTextBox"
+                     Height="32"/>
+
+                        <!-- Major -->
+                        <TextBlock Text="Major"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="MajorTextBox"
+                     Height="32"/>
+
+                        <!-- Trạng thái hoạt động của hồ sơ sinh viên -->
+                        <CheckBox x:Name="IsActiveCheckBox"
+                      Content="Is Active"
+                      Margin="0,16,0,12"/>
+
+                        <!-- Current Room: chỉ xem, không sửa tại đây -->
+                        <TextBlock Text="Current Room"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="CurrentRoomTextBox"
+                     Height="32"
+                     IsReadOnly="True"/>
+
+                        <!-- Assigned Date: chỉ xem -->
+                        <TextBlock Text="Assigned Date"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="AssignedDateTextBox"
+                     Height="32"
+                     IsReadOnly="True"/>
+
+                        <!-- Residence Status: chỉ xem -->
+                        <TextBlock Text="Residence Status"
+                       Margin="0,12,0,4"/>
+
+                        <TextBox x:Name="ResidenceStatusTextBox"
+                     Height="32"
+                     IsReadOnly="True"/>
+
+                        <!-- Các nút chức năng CRUD -->
+                        <UniformGrid Columns="2"
+                         Margin="0,24,0,8">
+
+                            <Button x:Name="InsertStudentButton"
+                        Content="Insert"
+                        Height="36"
+                        Margin="0,0,6,8"
+                        Click="InsertStudent_Click"            
+                                    />
+
+                            <Button x:Name="UpdateStudentButton"
+                        Content="Update"
+                        Height="36"
+                        Margin="6,0,0,8"
+                        Click="UpdateStudent_Click"            
+                                    />
+
+                            <Button x:Name="DeleteStudentButton"
+                        Content="Delete"
+                        Height="36"
+                        Margin="0,0,6,0"/>
+
+                            <Button x:Name="ClearStudentButton"
+                        Content="Clear"
+                        Height="36"
+                        Margin="6,0,0,0"
+                         Click="ClearStudent_Click"           
+                                    />
+
+                        </UniformGrid>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+
+            </Border>
     </Grid>
 </Window>

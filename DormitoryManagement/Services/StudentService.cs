@@ -85,6 +85,72 @@ namespace DormitoryManagement.Services
     .ToListAsync();
 
         }
+        public async Task<bool> AddStudentAsync(Student student)
+        {
+           
+            using var context = new DormitoryDbContext();
+
+           
+            bool isDuplicate = await context.Students
+                .AnyAsync(s => s.StudentCode == student.StudentCode);
+
+            
+            if (isDuplicate)
+            {
+                return false;
+            }
+
+            
+            context.Students.Add(student);
+
+            
+            await context.SaveChangesAsync();
+
+            
+            return true;
+        }
+        public async Task<bool> UpdateStudentAsync(Student student)
+        {
+            
+            using var context = new DormitoryDbContext();
+
+            
+            var existingStudent = await context.Students
+                .FirstOrDefaultAsync(s => s.StudentId == student.StudentId);
+
+            
+            if (existingStudent == null)
+            {
+                return false;
+            }
+
+            
+            bool isDuplicate = await context.Students.AnyAsync(s =>
+                s.StudentCode == student.StudentCode &&
+                s.StudentId != student.StudentId);
+
+            if (isDuplicate)
+            {
+                return false;
+            }
+
+           // Cập nhật thông tin cá nhân.
+            existingStudent.StudentCode = student.StudentCode;
+            existingStudent.FullName = student.FullName;
+            existingStudent.Gender = student.Gender;
+            existingStudent.DateOfBirth = student.DateOfBirth;
+            existingStudent.Phone = student.Phone;
+            existingStudent.Email = student.Email;
+            existingStudent.ClassName = student.ClassName;
+            existingStudent.Major = student.Major;
+            existingStudent.IsActive = student.IsActive;
+
+           
+            await context.SaveChangesAsync();
+
+           
+            return true;
+        }
     }
 }
 
